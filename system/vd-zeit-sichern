@@ -1,0 +1,6 @@
+#!/bin/sh
+# „Jetzt sichern“: legt nur einen Schnappschuss von Hand an (ohne Passwortabfrage für angemeldete Benutzer am Rechner).
+case "$1" in
+  schnappschuss) PYTHONPATH=/usr/lib/visual-death-zeit exec /usr/bin/python3 -m vdzeit.helfer schnappschuss --manuell ;;
+  *) echo "nur: vd-zeit-sichern schnappschuss" >&2; exit 2 ;;
+esac

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Visual Death Zeit
+GenericName=Zeitmaschine
+Comment=Stündliche Schnappschüsse, Zeitstrahl, Dateien und Ordner aus der Vergangenheit zurückholen
+Exec=visual-death-zeit %U
+Icon=visual-death-zeit
+Terminal=false
+Categories=System;Utility;Archiving;
+Keywords=backup;sicherung;zeitmaschine;time machine;snapshot;btrfs;
+StartupWMClass=visual-death-zeit

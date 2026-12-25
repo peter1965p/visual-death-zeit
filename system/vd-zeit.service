@@ -1,0 +1,11 @@
+[Unit]
+Description=Visual Death Zeit: Schnappschuss anlegen und aufräumen
+ConditionPathIsDirectory=/usr/lib/visual-death-zeit
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+Environment=PYTHONPATH=/usr/lib/visual-death-zeit
+ExecStart=/usr/bin/python3 -m vdzeit.helfer schnappschuss
+ExecStartPost=-/usr/bin/python3 -m vdzeit.helfer ziel

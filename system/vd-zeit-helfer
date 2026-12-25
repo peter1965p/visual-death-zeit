@@ -1,0 +1,3 @@
+#!/bin/sh
+# Root-Helfer der Zeitmaschine (über pkexec; Anmeldung nötig). Alle Eingaben prüft vdzeit.helfer selbst.
+PYTHONPATH=/usr/lib/visual-death-zeit exec /usr/bin/python3 -m vdzeit.helfer "$@"

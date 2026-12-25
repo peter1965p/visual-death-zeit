@@ -111,8 +111,10 @@ def ziel_sichern(konf: dict, archiv: Path | None = None, runner=subprocess.run) 
     """Fehlende Schnappschüsse auf ein btrfs-Laufwerk kopieren (btrfs send/receive, nach dem ersten Mal nur die Unterschiede).
     Ziel: ein Ordner auf einem eingehängten btrfs-Dateisystem; darin entsteht je Quelle ein Unterordner."""
     archiv = archiv or kern.ARCHIV
-    ziel = Path(konf["ziel"]) if konf["ziel"] else None
-    if ziel is None or not ziel.is_dir():
+    if not konf["ziel"]:
+        return {"kopiert": [], "hinweis": "kein Sicherungsziel eingestellt"}
+    ziel = Path(konf["ziel"])
+    if not ziel.is_dir():
         raise RuntimeError("Sicherungsziel nicht erreichbar (Laufwerk eingesteckt und eingehängt?)")
     kopiert = []
     for q in quellen(konf):

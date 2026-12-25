@@ -166,5 +166,14 @@ class Aufruf(unittest.TestCase):
         self.assertIn("root", r.stderr)
 
 
+
+class OhneZiel(unittest.TestCase):
+    def test_ohne_ziel_ist_kein_fehler_mit_unerreichbarem_ziel_schon(self):
+        konf = dict(helfer.VORGABE)
+        self.assertEqual(helfer.ziel_sichern(konf)["kopiert"], [])
+        with self.assertRaises(RuntimeError):
+            helfer.ziel_sichern({**konf, "ziel": "/gibt/es/nicht"})
+
+
 if __name__ == "__main__":
     unittest.main()
